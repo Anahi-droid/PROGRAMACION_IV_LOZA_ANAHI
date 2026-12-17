@@ -7,15 +7,16 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import com.loza.shopapp.data.repository.AuthRepositoryImpl
+import com.loza.shopapp.domain.repository.AuthRepository
 
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
 
     @Binds @Singleton
-    abstract fun bindCategoryRepository(
-        impl: CategoryRepositoryImpl,
-    ): CategoryRepository
+    abstract fun bindAuthRepository(impl: AuthRepositoryImpl): AuthRepository
 
-    // Los demás repositorios se añaden en los módulos siguientes
+    @Binds @Singleton
+    abstract fun bindCategoryRepository(impl: CategoryRepositoryImpl): CategoryRepository
 }
