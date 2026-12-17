@@ -20,6 +20,9 @@ import com.loza.shopapp.presentation.ui.auth.RegisterScreen
 import com.loza.shopapp.presentation.viewmodel.AuthViewModel
 import com.loza.shopapp.theme.ShopAppTheme
 import dagger.hilt.android.AndroidEntryPoint
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import com.loza.shopapp.presentation.navigation.NavGraph
 
 
 @AndroidEntryPoint
@@ -32,7 +35,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             ShopAppTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    ShopAppRoot()
+                    val authViewModel: AuthViewModel = hiltViewModel()
+                    NavGraph(authViewModel = authViewModel)
                 }
             }
         }
@@ -203,9 +207,6 @@ fun AdminDashboardTestScreen(
         }
     }
 }
-
-
-
 
 
 

@@ -1,14 +1,13 @@
+// di/RepositoryModule.kt
 package com.loza.shopapp.di
 
-import com.loza.shopapp.data.repository.CategoryRepositoryImpl
-import com.loza.shopapp.domain.repository.CategoryRepository
+import com.loza.shopapp.data.repository.*
+import com.loza.shopapp.domain.repository.*
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
-import com.loza.shopapp.data.repository.AuthRepositoryImpl
-import com.loza.shopapp.domain.repository.AuthRepository
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -19,4 +18,7 @@ abstract class RepositoryModule {
 
     @Binds @Singleton
     abstract fun bindCategoryRepository(impl: CategoryRepositoryImpl): CategoryRepository
+
+    @Binds @Singleton
+    abstract fun bindProductRepository(impl: ProductRepositoryImpl): ProductRepository
 }
